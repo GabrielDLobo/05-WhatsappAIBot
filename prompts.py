@@ -1,3 +1,5 @@
+"""AI prompt templates for conversational RAG system."""
+
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 
 from config import (

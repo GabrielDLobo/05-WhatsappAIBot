@@ -6,7 +6,8 @@ This project is a WhatsApp chatbot built with:
 - [EvolutionAPI](https://doc.evolution-api.com/v2/pt/get-started/introduction) for WhatsApp integration
 - [FastAPI](https://fastapi.tiangolo.com/) for building the API
 - [LangChain](https://www.langchain.com/) for managing AI-driven conversations 
-- [GROQ](https://platform.openai.com/) from models
+- [OpenAi](https://platform.openai.com/) from models OR
+- [Groq](https://console.groq.com/docs/models) from models 
 - [Docker and Docker Compose] for simplified deployment
 
 ---
@@ -89,3 +90,6 @@ http://bot:8000/webhook
 
 # Project Images
 
+![alt text](</media/1.png>)
+![alt text](</media/2.png>)
+![alt text](</media/3.png>)

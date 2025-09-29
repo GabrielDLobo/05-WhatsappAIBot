@@ -5,3 +5,5 @@ vectorstore_data
 __pycache__/
 .DS_store
 .env
+.claude
+claude
