@@ -3,6 +3,7 @@ venv
 .venv
 vectorstore_data
 vectorstore
+rag_files
 __pycache__/
 .DS_store
 .env
