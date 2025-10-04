@@ -9,9 +9,9 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # AI/LLM Configuration (Groq)
-GROQ_API_KEY: Optional[str] = os.getenv('GROQ_API_KEY')
-GROQ_MODEL_NAME: Optional[str] = os.getenv('GROQ_MODEL_NAME')
-GROQ_MODEL_TEMPERATURE: Optional[str] = os.getenv('GROQ_MODEL_TEMPERATURE')
+OPENAI_API_KEY = os.getenv('OPENAI_API_KEY')
+OPENAI_MODEL_NAME = os.getenv('OPENAI_MODEL_NAME')
+OPENAI_MODEL_TEMPERATURE = os.getenv('OPENAI_MODEL_TEMPERATURE')
 
 # AI Prompts Configuration
 AI_CONTEXTUALIZE_PROMPT: Optional[str] = os.getenv('AI_CONTEXTUALIZE_PROMPT')
