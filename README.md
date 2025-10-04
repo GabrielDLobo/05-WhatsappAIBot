@@ -11,7 +11,6 @@ This project is a WhatsApp chatbot built with:
 - [Docker and Docker Compose] for simplified deployment
 
 ---
-
 ## How to run the project
 
 1. **Clone the repository:**
