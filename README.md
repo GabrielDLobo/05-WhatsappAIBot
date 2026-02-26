@@ -1,333 +1,293 @@
-# 05-WhatsappAIBot
+# WhatsApp AI Bot (EvolutionAPI + FastAPI + LangChain)
 
-An AI-powered chatbot for WhatsApp built with EvolutionAPI, FastAPI, LangChain, and OpenAI. This bot provides intelligent conversational capabilities with context awareness, conversation memory, and Retrieval-Augmented Generation for enhanced responses based on custom knowledge bases.
+Production-ready starter for an **AI-powered WhatsApp chatbot** using **EvolutionAPI** (WhatsApp integration), **FastAPI** (webhook/API), and **LangChain** (LLM + conversation orchestration).  
+Supports **RAG (Retrieval-Augmented Generation)** by indexing local documents from `rag_files/`.
 
-## Main Features
-
-- AI-powered conversational interface through WhatsApp
-- Integration with EvolutionAPI for WhatsApp messaging
-- Context-aware responses using LangChain
-- Conversation memory management for multi-turn dialogues
-- Retrieval-Augmented Generation using vector stores
-- Support for multiple AI providers (OpenAI and Groq)
-- Message buffering and debouncing for better UX
-- Redis caching for improved performance
-- Docker containerization for easy deployment
-- PostgreSQL database integration for data persistence
+> LLM provider: **OpenAI** or **Groq** (choose one via environment variables).
 
 ---
 
 ## Table of Contents
 
-- [Technologies](#technologies)
-- [Requirements](#requirements)
-- [Setup Instructions](#setup-instructions)
-- [Running Locally](#running-locally)
-- [Running with Docker](#running-with-docker)
-- [Configuration](#configuration)
-- [License](#license)
+- [WhatsApp AI Bot (EvolutionAPI + FastAPI + LangChain)](#whatsapp-ai-bot-evolutionapi--fastapi--langchain)
+  - [Table of Contents](#table-of-contents)
+  - [Features](#features)
+  - [Architecture](#architecture)
+  - [Tech Stack](#tech-stack)
+  - [Project Structure](#project-structure)
+  - [Prerequisites](#prerequisites)
+  - [Quickstart (Docker)](#quickstart-docker)
+    - [1) Clone](#1-clone)
+    - [2) Create your `.env`](#2-create-your-env)
+    - [3) (Optional) Add RAG documents](#3-optional-add-rag-documents)
+    - [4) Build \& run](#4-build--run)
+    - [5) Open EvolutionAPI Manager](#5-open-evolutionapi-manager)
+  - [Configuration](#configuration)
+    - [Environment Variables](#environment-variables)
+      - [LLM Provider (choose one)](#llm-provider-choose-one)
+      - [EvolutionAPI](#evolutionapi)
+      - [Prompts / Behavior](#prompts--behavior)
+    - [Prompts](#prompts)
+    - [RAG Documents](#rag-documents)
+  - [EvolutionAPI Setup](#evolutionapi-setup)
+    - [1) Create/connect an instance](#1-createconnect-an-instance)
+    - [2) Configure webhook + event](#2-configure-webhook--event)
+  - [Usage](#usage)
+  - [Troubleshooting](#troubleshooting)
+    - [Bot does not receive messages](#bot-does-not-receive-messages)
+    - [AI does not respond / errors during generation](#ai-does-not-respond--errors-during-generation)
+    - [RAG does not seem to work](#rag-does-not-seem-to-work)
+  - [Security Notes](#security-notes)
+  - [Roadmap](#roadmap)
+  - [License](#license)
+- [Project Images](#project-images)
 
 ---
 
-## Technologies
+## Features
 
-This project leverages the following key technologies:
-
-- **Backend**:
-  - FastAPI 0.117.1
-  - Python 3.8+
-  - Uvicorn 0.37.0
-- **AI & Machine Learning**:
-  - OpenAI 2. 1.0
-  - Groq 0.31.1
-  - LangChain 0.3.27
-  - LangChain Community 0.3.29
-  - LangChain OpenAI 0.3.34
-  - LangChain Groq 0.3.8
-- **Vector Store & Embeddings**:
-  - ChromaDB 1.1.0
-  - Sentence Transformers 5.1.1
-  - FAISS (via LangChain)
-- **WhatsApp Integration**:
-  - EvolutionAPI
-- **Database & Caching**:
-  - PostgreSQL
-  - Redis 6.4. 0
-  - SQLAlchemy 2.0.43
-- **Containerization**:
-  - Docker
-  - Docker Compose
-- **Additional Libraries**:
-  - Pillow 11.3.0
-  - python-dotenv 1.1.1
-  - requests 2.32.5
+- WhatsApp integration through **EvolutionAPI**
+- Webhook receiver built with **FastAPI**
+- AI responses with **LangChain**
+- Supports **OpenAI** or **Groq** models
+- **RAG**: use your own documents as a knowledge base (`rag_files/`)
+- Containerized deployment with **Docker Compose**
+- Configurable system prompts via `.env`
 
 ---
 
-## Requirements
+## Architecture
 
-Make sure you have the following installed: 
+**High-level flow:**
 
-- Python 3.8+
-- Docker and Docker Compose (for containerized deployment)
-- Redis (if running without Docker)
-- PostgreSQL (if running without Docker)
-- OpenAI API key or Groq API key
-- EvolutionAPI instance
+1. A message arrives on WhatsApp
+2. **EvolutionAPI** emits an event (e.g., `MESSAGES_UPSERT`) to the bot webhook
+3. The bot (FastAPI) processes the payload, builds context/memory, optionally retrieves relevant docs (RAG)
+4. The bot generates a response using an LLM (OpenAI/Groq)
+5. The bot sends the reply back to WhatsApp via **EvolutionAPI**
 
 ---
 
-## Setup Instructions
+## Tech Stack
 
-### Clone the Repository
+- **Python** (FastAPI)
+- **EvolutionAPI** (WhatsApp provider + Manager UI)
+- **LangChain** (chains, memory, retrieval)
+- **OpenAI** or **Groq** (LLM provider)
+- **Docker / Docker Compose**
+
+---
+
+## Project Structure
+
+- `app.py` — FastAPI app (webhook endpoint)
+- `evolution_api.py` — EvolutionAPI client/helpers (auth, send messages, instance usage)
+- `chains.py` — LangChain chains (LLM + RAG orchestration)
+- `prompts.py` — prompt templates / prompt helpers
+- `memory.py` — conversation memory management
+- `message_buffer.py` — message buffering/aggregation utilities
+- `vectorstore.py` — vector store/index logic for RAG
+- `rag_files/` — place documents here to be indexed for RAG
+- `media/` — screenshots
+- `Dockerfile` / `docker-compose.yml` — container setup
+- `requirements.txt` — Python dependencies
+- `.env.example` — environment variable template
+
+---
+
+## Prerequisites
+
+- **Docker** and **Docker Compose**
+- A WhatsApp account to connect in EvolutionAPI
+- An API key for **OpenAI** or **Groq**
+- (Recommended) Basic understanding of webhooks and environment variables
+
+---
+
+## Quickstart (Docker)
+
+### 1) Clone
 
 ```bash
 git clone https://github.com/GabrielDLobo/05-WhatsappAIBot.git
 cd 05-WhatsappAIBot
 ```
 
-### Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Configure Environment Variables
-
-Copy the example environment file and configure it:
+### 2) Create your `.env`
 
 ```bash
 cp .env.example .env
 ```
 
-Edit the `.env` file with your credentials:
+Edit `.env` and set the required values (see [Environment Variables](#environment-variables)).
 
-```env
-# AI Provider (choose one)
-OPENAI_API_KEY=your-openai-key-here
-OPENAI_MODEL_NAME=gpt-4o-mini
-OPENAI_MODEL_TEMPERATURE=0
+### 3) (Optional) Add RAG documents
 
-# Or use Groq
-GROQ_API_KEY=your-groq-key-here
-GROQ_MODEL_NAME=openai/gpt-oss-120b
-GROQ_MODEL_TEMPERATURE=0
+Put documents inside:
 
-# AI Prompts
-AI_CONTEXTUALIZE_PROMPT=your-contextualize-prompt
-AI_SYSTEM_PROMPT=your-system-prompt
-
-# EvolutionAPI Configuration
-EVOLUTION_API_URL=http://evolution-api:8080
-EVOLUTION_INSTANCE_NAME=your-instance-name
-AUTHENTICATION_API_KEY=your-auth-key
-CONFIG_SESSION_PHONE_VERSION=2.3000.1015901307
-
-# Database Configuration
-DATABASE_ENABLED=true
-DATABASE_PROVIDER=postgresql
-DATABASE_CONNECTION_URI=postgresql://postgres:postgres@postgres:5432/evolution?schema=public
-DATABASE_CONNECTION_CLIENT_NAME=evolution_exchange
-DATABASE_SAVE_DATA_INSTANCE=true
-DATABASE_SAVE_DATA_NEW_MESSAGE=true
-DATABASE_SAVE_MESSAGE_UPDATE=true
-DATABASE_SAVE_DATA_CONTACTS=true
-DATABASE_SAVE_DATA_CHATS=true
-
-# Redis Cache
-CACHE_REDIS_ENABLED=true
-CACHE_REDIS_URI=redis://redis:6379/6
-CACHE_REDIS_PREFIX_KEY=evolution
-
-# Vector Store Configuration
-VECTOR_STORE_PATH=vectorstore
-RAG_FILES_DIR=rag_files
-
-# Message Buffer Settings
-BUFFER_KEY_SUFIX=_msg_buffer
-DEBOUNCE_SECONDS=10
-BUFFER_TTL=300
+```text
+rag_files/
 ```
 
----
+### 4) Build & run
 
-## Running Locally
+```bash
+docker-compose up --build
+```
 
-### Without Docker
+### 5) Open EvolutionAPI Manager
 
-1.  Ensure Redis and PostgreSQL are running locally. 
+- http://localhost:8080/manager
 
-2. Update the `.env` file with local connection strings: 
-   ```env
-   EVOLUTION_API_URL=http://localhost:8080
-   DATABASE_CONNECTION_URI=postgresql://user:password@localhost: 5432/evolution
-   CACHE_REDIS_URI=redis://localhost:6379/6
-   ```
-
-3. Start the FastAPI application:
-   ```bash
-   uvicorn app: app --reload --host 0.0.0.0 --port 8000
-   ```
-
-4. Access the API at `http://localhost:8000`.
-
----
-
-## Running with Docker
-
-### Using Docker Compose
-
-1. Ensure Docker and Docker Compose are installed. 
-
-2. Build and start the containers:
-   ```bash
-   docker-compose up --build
-   ```
-
-3. The bot will be available and connected to EvolutionAPI automatically.
-
-4. To stop the containers:
-   ```bash
-   docker-compose down
-   ```
+Create/connect a WhatsApp instance and configure the webhook (see [EvolutionAPI Setup](#evolutionapi-setup)).
 
 ---
 
 ## Configuration
 
-### AI Provider Setup
+### Environment Variables
 
-This bot supports two AI providers:
+Create `.env` from `.env.example` and configure at least:
 
-#### OpenAI
-- Set `OPENAI_API_KEY` with your OpenAI API key
-- Configure `OPENAI_MODEL_NAME` (default: gpt-4o-mini)
-- Adjust `OPENAI_MODEL_TEMPERATURE` for response randomness
+#### LLM Provider (choose one)
 
-#### Groq
-- Set `GROQ_API_KEY` with your Groq API key
-- Configure `GROQ_MODEL_NAME`
-- Adjust `GROQ_MODEL_TEMPERATURE` for response randomness
+- `OPENAI_API_KEY` **OR**
+- `GROQ_API_KEY`
 
-### EvolutionAPI Integration
+> Keep only one provider configured to avoid ambiguity.
 
-The bot connects to EvolutionAPI for WhatsApp messaging.  Ensure your EvolutionAPI instance is properly configured and accessible.
+#### EvolutionAPI
 
-### RAG Configuration
+- `AUTHENTICATION_API_KEY` — EvolutionAPI authentication key/token
+- `EVOLUTION_INSTANCE_NAME` — must match **exactly** the instance name created in EvolutionAPI Manager
 
-Place your knowledge base documents in the `rag_files/` directory. The bot will automatically create embeddings and use them for context-aware responses. 
+#### Prompts / Behavior
 
----
+- `AI_SYSTEM_PROMPT` — defines the assistant role, rules, tone
+- `AI_CONTEXTUALIZE_PROMPT` — used to contextualize user input (e.g., rewriting, summarizing, adding context)
 
-## Project Structure
+> Important: configure prompts **before** running containers so the app starts with the correct behavior.
 
+### Prompts
+
+You can tailor the bot to your product/domain by editing:
+
+- `AI_SYSTEM_PROMPT`: “What the assistant is” and “what it must/must not do”
+- `AI_CONTEXTUALIZE_PROMPT`: how to derive context from recent messages, user metadata, etc.
+
+Good prompt practices:
+- Make constraints explicit (what the bot cannot do)
+- Define the target audience and language
+- Add escalation guidance (“if unsure, ask a clarifying question”)
+
+### RAG Documents
+
+Place documents you want the bot to use as a knowledge base in:
+
+```text
+rag_files/
 ```
-.
-|-- app. py                  # Main FastAPI application
-|-- chains. py               # LangChain chains configuration
-|-- config.py               # Configuration management
-|-- evolution_api.py        # EvolutionAPI integration
-|-- memory.py               # Conversation memory management
-|-- message_buffer.py       # Message buffering logic
-|-- prompts.py              # AI prompt templates
-|-- vectorstore.py          # Vector store implementation
-|-- rag_files/              # Knowledge base documents
-|-- media/                  # Media file storage
-|-- Dockerfile              # Docker configuration
-|-- docker-compose.yml      # Docker Compose setup
-|-- requirements.txt        # Python dependencies
+
+Typical uses:
+- FAQs
+- Product docs
+- Policies and procedures
+- Internal knowledge base exports
+
+If answers feel outdated, re-check the contents of `rag_files/` and rebuild containers so indexing runs again.
+
+---
+
+## EvolutionAPI Setup
+
+### 1) Create/connect an instance
+
+Open:
+
+- http://localhost:8080/manager
+
+Create a new instance and connect it to WhatsApp.
+
+**Important:** the instance name must match `EVOLUTION_INSTANCE_NAME`.
+
+### 2) Configure webhook + event
+
+In the instance settings:
+
+- Webhook URL:
+  ```text
+  http://bot:8000/webhook
+  ```
+- Enable event:
+  - `MESSAGES_UPSERT`
+
+This instructs EvolutionAPI to forward new messages to the bot.
+
+---
+
+## Usage
+
+After everything is configured:
+
+1. Send a WhatsApp message to the connected number
+2. The bot should respond automatically
+
+To inspect runtime behavior:
+
+```bash
+docker-compose logs -f
 ```
 
 ---
 
-## How It Works
+## Troubleshooting
 
-### Message Flow
+### Bot does not receive messages
+- Check EvolutionAPI instance webhook is exactly:
+  - `http://bot:8000/webhook`
+- Ensure `MESSAGES_UPSERT` event is enabled
+- Ensure `EVOLUTION_INSTANCE_NAME` matches the instance name in EvolutionAPI Manager
+- Confirm `AUTHENTICATION_API_KEY` is valid
 
-1. User sends a message via WhatsApp
-2. EvolutionAPI forwards the message to the bot via webhook
-3. Message buffer accumulates messages for debouncing
-4. Bot retrieves relevant context from vector store (RAG)
-5. LangChain processes the message with conversation memory
-6. AI generates a contextualized response
-7. Response is sent back through EvolutionAPI to WhatsApp
+### AI does not respond / errors during generation
+- Ensure you set **one** provider:
+  - `OPENAI_API_KEY` or `GROQ_API_KEY`
+- Check container logs:
+  - `docker-compose logs -f`
+- Confirm prompts are not empty/invalid (`AI_SYSTEM_PROMPT`, `AI_CONTEXTUALIZE_PROMPT`)
 
-### Conversation Memory
-
-The bot maintains conversation history for each user, allowing for natural multi-turn dialogues with context awareness. 
-
-### Vector Store & RAG
-
-Documents placed in `rag_files/` are embedded and stored in a vector database. When users ask questions, relevant document chunks are retrieved and provided as context to the AI.
-
----
-
-## API Endpoints
-
-The FastAPI application exposes the following endpoints:
-
-- `POST /webhook` - Receives messages from EvolutionAPI
-- `GET /health` - Health check endpoint
-- `GET /docs` - Interactive API documentation (Swagger)
-
----
-
-## Development
-
-### Adding Custom Knowledge
-
-1. Place documents (PDF, TXT, MD) in the `rag_files/` directory
-2. Restart the application to reindex documents
-3. The bot will use this knowledge to answer questions
-
-### Customizing AI Behavior
-
-Edit the prompts in `prompts.py` or configure them via environment variables:
-
-- `AI_CONTEXTUALIZE_PROMPT` - Prompt for contextualizing questions
-- `AI_SYSTEM_PROMPT` - System prompt for AI behavior
-
----
-
-## Deployment
-
-Recommended platforms for deployment:
-
-- **Docker-based**:  Any platform supporting Docker Compose
-- **Cloud Providers**: AWS ECS, Google Cloud Run, DigitalOcean App Platform
-- **VPS**: Deploy using Docker on any VPS provider
-
-Ensure the following services are accessible:
-- EvolutionAPI instance
-- PostgreSQL database
-- Redis cache
-- WhatsApp Business API
+### RAG does not seem to work
+- Ensure documents exist in `rag_files/`
+- Rebuild containers to re-index:
+  ```bash
+  docker-compose up --build
+  ```
 
 ---
 
 ## Security Notes
 
-- Store API keys securely in environment variables
-- Never commit the `.env` file to version control
-- Use HTTPS in production
-- Implement rate limiting for webhook endpoints
-- Regularly update dependencies for security patches
+- **Never commit `.env`** (use `.env.example` instead).
+- Treat `OPENAI_API_KEY`, `GROQ_API_KEY`, and `AUTHENTICATION_API_KEY` as secrets.
+- Consider validating webhook payload signatures (if available in your EvolutionAPI setup).
+- Apply rate limiting and spam protection if exposing this publicly.
+
+---
+
+## Roadmap
+
+Ideas for improvements:
+- Add request validation/signature verification for webhook payloads
+- Add persistent storage for memory (Redis/Postgres)
+- Add better observability (structured logs, tracing)
+- Add tests for webhook parsing and chain execution
+- Add multi-tenant support (multiple WhatsApp instances)
 
 ---
 
 ## License
 
-This project is open source, but no license was explicitly defined. 
-
-Feel free to clone, use, and contribute back! 
-
----
-
-## Contributing
-
-Pull requests are welcome! For large changes, consider opening an issue first to discuss what you would like to change.
-
----
+No license file is included by default. Add a license if you plan to distribute or use this project commercially.
 
 # Project Images
 
