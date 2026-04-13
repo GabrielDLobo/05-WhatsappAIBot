@@ -6,7 +6,7 @@ This document contains screenshots and visual documentation of the WhatsApp AI B
 
 ### Screenshot 1
 
-![WhatsApp AI Bot Interface](../media/1.png)
+![WhatsApp AI Bot Interface](media/1.png)
 
 **Description**: Main application interface showing bot interaction.
 
@@ -14,7 +14,7 @@ This document contains screenshots and visual documentation of the WhatsApp AI B
 
 ### Screenshot 2
 
-![EvolutionAPI Manager](../media/2.png)
+![EvolutionAPI Manager](media/2.png)
 
 **Description**: EvolutionAPI Manager dashboard for instance configuration.
 
@@ -22,7 +22,7 @@ This document contains screenshots and visual documentation of the WhatsApp AI B
 
 ### Screenshot 3
 
-![Bot Response Example](../media/3.png)
+![Bot Response Example](media/3.png)
 
 **Description**: Example of bot response with CLT consultation.
 

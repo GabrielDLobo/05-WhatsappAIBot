@@ -95,6 +95,7 @@ nav:
       - Configuration: configuration.md
   - Development:
       - Project Structure: project-structure.md
+      - Project Images: project-images.md
       - Guidelines: guidelines.md
       - Development: development.md
       - Testing: testing.md

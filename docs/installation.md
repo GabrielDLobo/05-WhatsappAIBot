@@ -335,5 +335,5 @@ docker compose down
 After successful installation:
 
 → [Configuration Guide](configuration.md) - Detailed environment variable reference
-→ [EvolutionAPI Setup](overview.md#evolutionapi-setup) - Instance and webhook details
+→ [EvolutionAPI Setup](deployment.md#step-7-configure-evolutionapi) - Instance and webhook details
 → [Development Guide](development.md) - For customizing the code
