@@ -1,7 +1,7 @@
 """Message buffering system with debounce mechanism for WhatsApp messages."""
 
 import asyncio
-from typing import Dict, Optional
+from typing import Dict
 import redis.asyncio as redis
 from collections import defaultdict
 import logging
@@ -14,6 +14,10 @@ logger = logging.getLogger(__name__)
 
 redis_client = redis.Redis.from_url(REDIS_URL, decode_responses=True)
 conversational_rag_chain = get_conversational_rag_chain()
+DEFAULT_SAFE_RESPONSE = (
+    'Nao consegui localizar base suficiente para responder com seguranca agora. '
+    'Reformule sua pergunta indicando tema da CLT (ex.: ferias, rescisao, horas extras).'
+)
 
 # Track active debounce tasks for each chat
 debounce_tasks: Dict[str, asyncio.Task] = defaultdict(asyncio.Task)
@@ -53,13 +57,18 @@ async def handle_debounce(chat_id: str) -> None:
 
         full_message = ' '.join(messages).strip()
 
+        ai_response = DEFAULT_SAFE_RESPONSE
+
         if full_message:
             log(f'Enviando mensagem agrupada para {chat_id}: {full_message}')
-
-            ai_response = conversational_rag_chain.invoke(
-                input={'input': full_message},
-                config={'configurable': {'session_id': chat_id}},
-            )['answer']
+            try:
+                ai_result = conversational_rag_chain.invoke(
+                    input={'input': full_message},
+                    config={'configurable': {'session_id': chat_id}},
+                )
+                ai_response = (ai_result.get('answer') or '').strip() or DEFAULT_SAFE_RESPONSE
+            except Exception as chain_error:
+                logger.exception('Erro ao gerar resposta para %s: %s', chat_id, chain_error)
 
         number = chat_id if '@s.whatsapp.net' in chat_id else chat_id.split('@')[0] + '@s.whatsapp.net'
 

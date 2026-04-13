@@ -1,0 +1,119 @@
+site_name: WhatsApp AI Bot - Documentation
+site_description: A production-ready WhatsApp AI chatbot with EvolutionAPI, FastAPI, and LangChain
+site_author: Gabriel D Lobo
+site_url: https://gabrieldlobo.github.io/05-WhatsappAIBot/
+repo_url: https://github.com/GabrielDLobo/05-WhatsappAIBot
+repo_name: GabrielDLobo/05-WhatsappAIBot
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  logo: https://img.icons8.com/color/96/000000/whatsapp--v1.png
+  favicon: https://img.icons8.com/color/96/000000/whatsapp--v1.png
+  palette:
+    - scheme: default
+      primary: green
+      accent: light-green
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: green
+      accent: light-green
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Roboto
+    code: Roboto Mono
+  features:
+    - navigation.instant
+    - navigation.instant.loading
+    - navigation.tracking
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.top
+    - navigation.footer
+    - toc.integrate
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.select
+    - content.code.annotate
+    - content.tooltips
+
+plugins:
+  - search:
+      lang: en
+  - minify:
+      minify_html: true
+      minify_css: true
+      minify_js: false
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:pymdownx.emoji.twemoji
+      emoji_generator: !!python/name:pymdownx.emoji.to_svg
+  - pymdownx.highlight:
+      use_pygments: true
+      anchor_linenums: true
+      auto_title: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde
+  - tables
+  - toc:
+      permalink: "🔗"
+      toc_depth: "2-3"
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Overview: overview.md
+      - Prerequisites: prerequisites.md
+      - Installation: installation.md
+      - Configuration: configuration.md
+  - Development:
+      - Project Structure: project-structure.md
+      - Guidelines: guidelines.md
+      - Development: development.md
+      - Testing: testing.md
+  - Technical Documentation:
+      - API Endpoints: api-endpoints.md
+      - System Modeling: system-modeling.md
+      - Authentication & Security: authentication-security.md
+  - Deployment & Contribution:
+      - Deployment: deployment.md
+      - Contributing: contributing.md
+      - Release Notes: release-notes.md
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/GabrielDLobo
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/gabrielddlobo
+
+copyright: |
+  &copy; 2024-2026 Gabriel D Lobo. All rights reserved.<br/>
+  Made with <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank">Material for MkDocs</a>

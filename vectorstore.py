@@ -2,13 +2,46 @@
 
 import os
 import shutil
+from pathlib import Path
 
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
+from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
 from langchain_community.vectorstores import Chroma
 
-from config import RAG_FILES_DIR, VECTOR_STORE_PATH
+from config import (
+    EMBEDDING_PROVIDER,
+    HUGGINGFACE_EMBEDDING_MODEL,
+    RAG_FILES_DIR,
+    VECTOR_STORE_PATH,
+)
+
+
+def _extract_doc_metadata(file_path: str) -> dict:
+    """Extract simple metadata from file naming conventions for legal retrieval."""
+    base_name = Path(file_path).stem.lower()
+    theme = 'geral'
+    if 'ferias' in base_name:
+        theme = 'ferias'
+    elif 'rescisao' in base_name:
+        theme = 'rescisao'
+    elif 'jornada' in base_name or 'hora' in base_name:
+        theme = 'jornada'
+
+    return {
+        'fonte': 'base_local_rag',
+        'tema': theme,
+        'arquivo': Path(file_path).name,
+    }
+
+
+def _get_embeddings():
+    """Get embedding provider configured via environment variable."""
+    if EMBEDDING_PROVIDER == 'openai':
+        return OpenAIEmbeddings()
+
+    return HuggingFaceEmbeddings(model_name=HUGGINGFACE_EMBEDDING_MODEL)
 
 
 def load_documents():
@@ -25,7 +58,11 @@ def load_documents():
 
     for file in files:
         loader = PyPDFLoader(file) if file.endswith('.pdf') else TextLoader(file)
-        docs.extend(loader.load())
+        loaded_docs = loader.load()
+        metadata = _extract_doc_metadata(file)
+        for doc in loaded_docs:
+            doc.metadata.update(metadata)
+        docs.extend(loaded_docs)
         dest_path = os.path.join(processed_dir, os.path.basename(file))
         shutil.move(file, dest_path)
 
@@ -33,6 +70,7 @@ def load_documents():
 
 def get_vectorstore():
     """Get or create Chroma vector store for document retrieval."""
+    embeddings = _get_embeddings()
     docs = load_documents()
     if docs:
         text_splitter = RecursiveCharacterTextSplitter(
@@ -42,10 +80,10 @@ def get_vectorstore():
         splits = text_splitter.split_documents(docs)
         return Chroma.from_documents(
             documents=splits,
-            embedding=OpenAIEmbeddings(),
+            embedding=embeddings,
             persist_directory=VECTOR_STORE_PATH,
         )
     return Chroma(
-        embedding_function=OpenAIEmbeddings(),
+        embedding_function=embeddings,
         persist_directory=VECTOR_STORE_PATH,
     )
