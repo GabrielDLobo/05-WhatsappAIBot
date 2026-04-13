@@ -1,0 +1,424 @@
+<!doctype html><html lang=en class=no-js> <head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=description content="A production-ready WhatsApp AI chatbot with EvolutionAPI, FastAPI, and LangChain"><meta name=author content="Gabriel D Lobo"><link href=https://gabrieldlobo.github.io/05-WhatsappAIBot/system-modeling/ rel=canonical><link href=../api-endpoints/ rel=prev><link href=../authentication-security/ rel=next><link rel=icon href=https://img.icons8.com/color/96/000000/whatsapp--v1.png><meta name=generator content="mkdocs-1.6.1, mkdocs-material-9.5.34"><title>System Modeling - WhatsApp AI Bot - Documentation</title><link rel=stylesheet href=../assets/stylesheets/main.35f28582.min.css><link rel=stylesheet href=../assets/stylesheets/palette.06af60db.min.css><link rel=preconnect href=https://fonts.gstatic.com crossorigin><link rel=stylesheet href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback"><style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style><script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script></head> <body dir=ltr data-md-color-scheme=default data-md-color-primary=green data-md-color-accent=light-green> <input class=md-toggle data-md-toggle=drawer type=checkbox id=__drawer autocomplete=off> <input class=md-toggle data-md-toggle=search type=checkbox id=__search autocomplete=off> <label class=md-overlay for=__drawer></label> <div data-md-component=skip> <a href=#entity-relationship-diagram-erd class=md-skip> Skip to content </a> </div> <div data-md-component=announce> </div> <header class="md-header md-header--shadow md-header--lifted" data-md-component=header> <nav class="md-header__inner md-grid" aria-label=Header> <a href=.. title="WhatsApp AI Bot - Documentation" class="md-header__button md-logo" aria-label="WhatsApp AI Bot - Documentation" data-md-component=logo> <img src=https://img.icons8.com/color/96/000000/whatsapp--v1.png alt=logo> </a> <label class="md-header__button md-icon" for=__drawer> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg> </label> <div class=md-header__title data-md-component=header-title> <div class=md-header__ellipsis> <div class=md-header__topic> <span class=md-ellipsis> WhatsApp AI Bot - Documentation </span> </div> <div class=md-header__topic data-md-component=header-topic> <span class=md-ellipsis> System Modeling </span> </div> </div> </div> <form class=md-header__option data-md-component=palette> <input class=md-option data-md-color-media data-md-color-scheme=default data-md-color-primary=green data-md-color-accent=light-green aria-label="Switch to dark mode" type=radio name=__palette id=__palette_0> <label class="md-header__button md-icon" title="Switch to dark mode" for=__palette_1 hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg> </label> <input class=md-option data-md-color-media data-md-color-scheme=slate data-md-color-primary=green data-md-color-accent=light-green aria-label="Switch to light mode" type=radio name=__palette id=__palette_1> <label class="md-header__button md-icon" title="Switch to light mode" for=__palette_0 hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg> </label> </form> <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script> <label class="md-header__button md-icon" for=__search> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg> </label> <div class=md-search data-md-component=search role=dialog> <label class=md-search__overlay for=__search></label> <div class=md-search__inner role=search> <form class=md-search__form name=search> <input type=text class=md-search__input name=query aria-label=Search placeholder=Search autocapitalize=off autocorrect=off autocomplete=off spellcheck=false data-md-component=search-query required> <label class="md-search__icon md-icon" for=__search> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg> </label> <nav class=md-search__options aria-label=Search> <button type=reset class="md-search__icon md-icon" title=Clear aria-label=Clear tabindex=-1> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg> </button> </nav> <div class=md-search__suggest data-md-component=search-suggest></div> </form> <div class=md-search__output> <div class=md-search__scrollwrap tabindex=0 data-md-scrollfix> <div class=md-search-result data-md-component=search-result> <div class=md-search-result__meta> Initializing search </div> <ol class=md-search-result__list role=presentation></ol> </div> </div> </div> </div> </div> <div class=md-header__source> <a href=https://github.com/GabrielDLobo/05-WhatsappAIBot title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 448 512"><!-- Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg> </div> <div class=md-source__repository> GabrielDLobo/05-WhatsappAIBot </div> </a> </div> </nav> <nav class=md-tabs aria-label=Tabs data-md-component=tabs> <div class=md-grid> <ul class=md-tabs__list> <li class=md-tabs__item> <a href=.. class=md-tabs__link> Home </a> </li> <li class=md-tabs__item> <a href=../overview/ class=md-tabs__link> Getting Started </a> </li> <li class=md-tabs__item> <a href=../project-structure/ class=md-tabs__link> Development </a> </li> <li class="md-tabs__item md-tabs__item--active"> <a href=../api-endpoints/ class=md-tabs__link> Technical Documentation </a> </li> <li class=md-tabs__item> <a href=../deployment/ class=md-tabs__link> Deployment & Contribution </a> </li> </ul> </div> </nav> </header> <div class=md-container data-md-component=container> <main class=md-main data-md-component=main> <div class="md-main__inner md-grid"> <div class="md-sidebar md-sidebar--primary" data-md-component=sidebar data-md-type=navigation> <div class=md-sidebar__scrollwrap> <div class=md-sidebar__inner> <nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label=Navigation data-md-level=0> <label class=md-nav__title for=__drawer> <a href=.. title="WhatsApp AI Bot - Documentation" class="md-nav__button md-logo" aria-label="WhatsApp AI Bot - Documentation" data-md-component=logo> <img src=https://img.icons8.com/color/96/000000/whatsapp--v1.png alt=logo> </a> WhatsApp AI Bot - Documentation </label> <div class=md-nav__source> <a href=https://github.com/GabrielDLobo/05-WhatsappAIBot title="Go to repository" class=md-source data-md-component=source> <div class="md-source__icon md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 448 512"><!-- Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg> </div> <div class=md-source__repository> GabrielDLobo/05-WhatsappAIBot </div> </a> </div> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=.. class=md-nav__link> <span class=md-ellipsis> Home </span> </a> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_2> <label class=md-nav__link for=__nav_2 id=__nav_2_label tabindex=0> <span class=md-ellipsis> Getting Started </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_2_label aria-expanded=false> <label class=md-nav__title for=__nav_2> <span class="md-nav__icon md-icon"></span> Getting Started </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../overview/ class=md-nav__link> <span class=md-ellipsis> Overview </span> </a> </li> <li class=md-nav__item> <a href=../prerequisites/ class=md-nav__link> <span class=md-ellipsis> Prerequisites </span> </a> </li> <li class=md-nav__item> <a href=../installation/ class=md-nav__link> <span class=md-ellipsis> Installation </span> </a> </li> <li class=md-nav__item> <a href=../configuration/ class=md-nav__link> <span class=md-ellipsis> Configuration </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_3> <label class=md-nav__link for=__nav_3 id=__nav_3_label tabindex=0> <span class=md-ellipsis> Development </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_3_label aria-expanded=false> <label class=md-nav__title for=__nav_3> <span class="md-nav__icon md-icon"></span> Development </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../project-structure/ class=md-nav__link> <span class=md-ellipsis> Project Structure </span> </a> </li> <li class=md-nav__item> <a href=../project-images/ class=md-nav__link> <span class=md-ellipsis> Project Images </span> </a> </li> <li class=md-nav__item> <a href=../guidelines/ class=md-nav__link> <span class=md-ellipsis> Guidelines </span> </a> </li> <li class=md-nav__item> <a href=../development/ class=md-nav__link> <span class=md-ellipsis> Development </span> </a> </li> <li class=md-nav__item> <a href=../testing/ class=md-nav__link> <span class=md-ellipsis> Testing </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_4 checked> <label class=md-nav__link for=__nav_4 id=__nav_4_label tabindex> <span class=md-ellipsis> Technical Documentation </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_4_label aria-expanded=true> <label class=md-nav__title for=__nav_4> <span class="md-nav__icon md-icon"></span> Technical Documentation </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../api-endpoints/ class=md-nav__link> <span class=md-ellipsis> API Endpoints </span> </a> </li> <li class="md-nav__item md-nav__item--active"> <input class="md-nav__toggle md-toggle" type=checkbox id=__toc> <label class="md-nav__link md-nav__link--active" for=__toc> <span class=md-ellipsis> System Modeling </span> <span class="md-nav__icon md-icon"></span> </label> <a href=./ class="md-nav__link md-nav__link--active"> <span class=md-ellipsis> System Modeling </span> </a> <nav class="md-nav md-nav--secondary" aria-label="Table of contents"> <label class=md-nav__title for=__toc> <span class="md-nav__icon md-icon"></span> Table of contents </label> <ul class=md-nav__list data-md-component=toc data-md-scrollfix> <li class=md-nav__item> <a href=#entity-relationship-diagram-erd class=md-nav__link> <span class=md-ellipsis> Entity Relationship Diagram (ERD) </span> </a> <nav class=md-nav aria-label="Entity Relationship Diagram (ERD)"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#data-models class=md-nav__link> <span class=md-ellipsis> Data Models </span> </a> </li> <li class=md-nav__item> <a href=#data-store-mapping class=md-nav__link> <span class=md-ellipsis> Data Store Mapping </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#system-architecture-diagram class=md-nav__link> <span class=md-ellipsis> System Architecture Diagram </span> </a> <nav class=md-nav aria-label="System Architecture Diagram"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#high-level-architecture class=md-nav__link> <span class=md-ellipsis> High-Level Architecture </span> </a> </li> <li class=md-nav__item> <a href=#architecture-layers class=md-nav__link> <span class=md-ellipsis> Architecture Layers </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#authentication-flow-diagram class=md-nav__link> <span class=md-ellipsis> Authentication Flow Diagram </span> </a> <nav class=md-nav aria-label="Authentication Flow Diagram"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#evolutionapi-authentication class=md-nav__link> <span class=md-ellipsis> EvolutionAPI Authentication </span> </a> </li> <li class=md-nav__item> <a href=#authentication-components class=md-nav__link> <span class=md-ellipsis> Authentication Components </span> </a> </li> <li class=md-nav__item> <a href=#security-notes class=md-nav__link> <span class=md-ellipsis> Security Notes </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#crud-flow-diagrams class=md-nav__link> <span class=md-ellipsis> CRUD Flow Diagrams </span> </a> <nav class=md-nav aria-label="CRUD Flow Diagrams"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#complete-crud-operations class=md-nav__link> <span class=md-ellipsis> Complete CRUD Operations </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#security-flow-diagram class=md-nav__link> <span class=md-ellipsis> Security Flow Diagram </span> </a> <nav class=md-nav aria-label="Security Flow Diagram"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#end-to-end-security-flow class=md-nav__link> <span class=md-ellipsis> End-to-End Security Flow </span> </a> </li> <li class=md-nav__item> <a href=#security-layers class=md-nav__link> <span class=md-ellipsis> Security Layers </span> </a> </li> <li class=md-nav__item> <a href=#data-flow-security class=md-nav__link> <span class=md-ellipsis> Data Flow Security </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#state-diagrams class=md-nav__link> <span class=md-ellipsis> State Diagrams </span> </a> <nav class=md-nav aria-label="State Diagrams"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#message-buffer-state-machine class=md-nav__link> <span class=md-ellipsis> Message Buffer State Machine </span> </a> </li> <li class=md-nav__item> <a href=#rag-document-lifecycle class=md-nav__link> <span class=md-ellipsis> RAG Document Lifecycle </span> </a> </li> <li class=md-nav__item> <a href=#chat-session-lifecycle class=md-nav__link> <span class=md-ellipsis> Chat Session Lifecycle </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#deployment-architecture class=md-nav__link> <span class=md-ellipsis> Deployment Architecture </span> </a> <nav class=md-nav aria-label="Deployment Architecture"> <ul class=md-nav__list> <li class=md-nav__item> <a href=#docker-compose-network-topology class=md-nav__link> <span class=md-ellipsis> Docker Compose Network Topology </span> </a> </li> <li class=md-nav__item> <a href=#volume-mounts class=md-nav__link> <span class=md-ellipsis> Volume Mounts </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=#next-steps class=md-nav__link> <span class=md-ellipsis> Next Steps </span> </a> </li> </ul> </nav> </li> <li class=md-nav__item> <a href=../authentication-security/ class=md-nav__link> <span class=md-ellipsis> Authentication & Security </span> </a> </li> </ul> </nav> </li> <li class="md-nav__item md-nav__item--nested"> <input class="md-nav__toggle md-toggle " type=checkbox id=__nav_5> <label class=md-nav__link for=__nav_5 id=__nav_5_label tabindex=0> <span class=md-ellipsis> Deployment & Contribution </span> <span class="md-nav__icon md-icon"></span> </label> <nav class=md-nav data-md-level=1 aria-labelledby=__nav_5_label aria-expanded=false> <label class=md-nav__title for=__nav_5> <span class="md-nav__icon md-icon"></span> Deployment & Contribution </label> <ul class=md-nav__list data-md-scrollfix> <li class=md-nav__item> <a href=../deployment/ class=md-nav__link> <span class=md-ellipsis> Deployment </span> </a> </li> <li class=md-nav__item> <a href=../contributing/ class=md-nav__link> <span class=md-ellipsis> Contributing </span> </a> </li> <li class=md-nav__item> <a href=../release-notes/ class=md-nav__link> <span class=md-ellipsis> Release Notes </span> </a> </li> </ul> </nav> </li> </ul> </nav> </div> </div> </div> <div class=md-content data-md-component=content> <article class="md-content__inner md-typeset"> <h1 id=system-modeling>System Modeling<a class=headerlink href=#system-modeling title="Permanent link">🔗</a></h1> <p>This document provides comprehensive diagrams modeling the WhatsApp AI Bot system architecture, data models, and flows.</p> <h2 id=entity-relationship-diagram-erd>Entity Relationship Diagram (ERD)<a class=headerlink href=#entity-relationship-diagram-erd title="Permanent link">🔗</a></h2> <h3 id=data-models>Data Models<a class=headerlink href=#data-models title="Permanent link">🔗</a></h3> <p>The system uses several data stores. This ERD shows the logical relationships between entities.</p> <pre class=mermaid><code>erDiagram
+    WHATSAPP_USER {
+        string phone_number PK
+        string remote_jid "5511999999999@s.whatsapp.net"
+        timestamp last_message_at
+    }
+
+    CHAT_SESSION {
+        string session_id PK "chat_id"
+        timestamp created_at
+        timestamp updated_at
+    }
+
+    MESSAGE {
+        string message_id PK
+        string session_id FK
+        string content
+        string role "user or assistant"
+        timestamp created_at
+    }
+
+    RAG_DOCUMENT {
+        string file_id PK
+        string filename
+        string theme "ferias, rescisao, jornada, geral"
+        string source "base_local_rag"
+        int chunk_count
+        timestamp processed_at
+    }
+
+    DOCUMENT_CHUNK {
+        string chunk_id PK
+        string file_id FK
+        string content
+        string embedding "vector[dimension]"
+        int chunk_index
+    }
+
+    BUFFER_QUEUE {
+        string buffer_id PK "chat_id + suffix"
+        string session_id FK
+        string messages "array of strings"
+        int ttl_seconds
+        timestamp expires_at
+    }
+
+    EVOLUTION_INSTANCE {
+        string instance_name PK
+        string api_key
+        string status "connected, disconnected"
+        string webhook_url
+        timestamp connected_at
+    }
+
+    WHATSAPP_USER ||--o{ CHAT_SESSION : "has"
+    CHAT_SESSION ||--o{ MESSAGE : "contains"
+    CHAT_SESSION ||--o| BUFFER_QUEUE : "uses"
+    RAG_DOCUMENT ||--o{ DOCUMENT_CHUNK : "split into"
+    EVOLUTION_INSTANCE ||--o{ CHAT_SESSION : "manages"</code></pre> <h3 id=data-store-mapping>Data Store Mapping<a class=headerlink href=#data-store-mapping title="Permanent link">🔗</a></h3> <table> <thead> <tr> <th>Logical Entity</th> <th>Physical Storage</th> <th>Location</th> </tr> </thead> <tbody> <tr> <td><code>CHAT_SESSION</code></td> <td>Redis key-value</td> <td>Redis DB 6</td> </tr> <tr> <td><code>MESSAGE</code></td> <td>Redis list</td> <td>Redis DB 6</td> </tr> <tr> <td><code>BUFFER_QUEUE</code></td> <td>Redis list + TTL</td> <td>Redis DB 6</td> </tr> <tr> <td><code>RAG_DOCUMENT</code></td> <td>ChromaDB collection</td> <td><code>vectorstore/</code></td> </tr> <tr> <td><code>DOCUMENT_CHUNK</code></td> <td>ChromaDB embeddings</td> <td><code>vectorstore/</code></td> </tr> <tr> <td><code>EVOLUTION_INSTANCE</code></td> <td>PostgreSQL</td> <td>EvolutionAPI DB</td> </tr> <tr> <td><code>WHATSAPP_USER</code></td> <td>Not persisted</td> <td>Runtime only</td> </tr> </tbody> </table> <hr> <h2 id=system-architecture-diagram>System Architecture Diagram<a class=headerlink href=#system-architecture-diagram title="Permanent link">🔗</a></h2> <h3 id=high-level-architecture>High-Level Architecture<a class=headerlink href=#high-level-architecture title="Permanent link">🔗</a></h3> <pre class=mermaid><code>graph TB
+    subgraph Client Layer
+        User[WhatsApp User]
+        WhatsApp[WhatsApp Servers]
+    end
+
+    subgraph Infrastructure Layer
+        subgraph EvolutionAPI Stack
+            EvoManager[EvolutionAPI Manager&lt;br/&gt;Port 8080]
+            EvoAPI[EvolutionAPI Core]
+            Postgres[(PostgreSQL&lt;br/&gt;Port 5432)]
+            EvoRedis[(Redis&lt;br/&gt;Port 6379)]
+        end
+    end
+
+    subgraph Application Layer
+        subgraph Bot Stack
+            FastAPI[FastAPI App&lt;br/&gt;Port 8000]
+            MessageBuffer[Message Buffer]
+            RAGChain[RAG Chain]
+            Memory[Session Memory]
+            VectorStore[Vector Store]
+        end
+    end
+
+    subgraph External Services
+        OpenAI[OpenAI API&lt;br/&gt;gpt-4o-mini]
+        Groq[Groq API&lt;br/&gt;LLM Models]
+        HuggingFace[HuggingFace&lt;br/&gt;Embedding Models]
+    end
+
+    subgraph Data Layer
+        RAGFiles[RAG Files&lt;br/&gt;rag_files/]
+        VectorData[(ChromaDB&lt;br/&gt;vectorstore/)]
+        BotRedis[(Redis&lt;br/&gt;Message Buffer)]
+    end
+
+    User &lt;--&gt;|WhatsApp Protocol| WhatsApp
+    WhatsApp &lt;--&gt;|Webhook Event| EvoAPI
+    EvoAPI &lt;--&gt;|Manage| EvoManager
+    EvoAPI --&gt;|Store Data| Postgres
+    EvoAPI --&gt;|Cache| EvoRedis
+
+    EvoAPI --&gt;|POST /webhook| FastAPI
+    FastAPI --&gt;|Buffer| MessageBuffer
+    MessageBuffer --&gt;|Store| BotRedis
+    MessageBuffer --&gt;|Process| RAGChain
+
+    RAGChain --&gt;|Contextualize| Memory
+    Memory --&gt;|Get History| BotRedis
+    RAGChain --&gt;|Retrieve| VectorStore
+    VectorStore --&gt;|Load| RAGFiles
+    VectorStore --&gt;|Persist| VectorData
+
+    RAGChain --&gt;|Generate| OpenAI
+    RAGChain --&gt;|Generate| Groq
+
+    OpenAI -.-&gt;|Embeddings| HuggingFace
+
+    FastAPI --&gt;|Send Reply| EvoAPI</code></pre> <h3 id=architecture-layers>Architecture Layers<a class=headerlink href=#architecture-layers title="Permanent link">🔗</a></h3> <table> <thead> <tr> <th>Layer</th> <th>Components</th> <th>Responsibility</th> </tr> </thead> <tbody> <tr> <td><strong>Client Layer</strong></td> <td>WhatsApp User, WhatsApp Servers</td> <td>User interaction and message transport</td> </tr> <tr> <td><strong>Infrastructure Layer</strong></td> <td>EvolutionAPI, PostgreSQL, Redis</td> <td>WhatsApp connectivity and event routing</td> </tr> <tr> <td><strong>Application Layer</strong></td> <td>FastAPI, Message Buffer, RAG Chain</td> <td>Business logic and AI orchestration</td> </tr> <tr> <td><strong>External Services</strong></td> <td>OpenAI, Groq, HuggingFace</td> <td>LLM inference and embeddings</td> </tr> <tr> <td><strong>Data Layer</strong></td> <td>RAG Files, ChromaDB, Redis</td> <td>Persistent storage and knowledge base</td> </tr> </tbody> </table> <hr> <h2 id=authentication-flow-diagram>Authentication Flow Diagram<a class=headerlink href=#authentication-flow-diagram title="Permanent link">🔗</a></h2> <h3 id=evolutionapi-authentication>EvolutionAPI Authentication<a class=headerlink href=#evolutionapi-authentication title="Permanent link">🔗</a></h3> <p>This diagram shows how the bot authenticates with EvolutionAPI to send messages.</p> <pre class=mermaid><code>sequenceDiagram
+    participant Bot as Bot (FastAPI)
+    participant Config as config.py
+    participant EvoAPI as EvolutionAPI
+    participant WhatsApp as WhatsApp Network
+
+    Note over Bot,Config: Startup
+    Bot-&gt;&gt;Config: Load AUTHENTICATION_API_KEY
+    Config--&gt;&gt;Bot: Return API key from .env
+
+    Bot-&gt;&gt;Config: Load EVOLUTION_INSTANCE_NAME
+    Config--&gt;&gt;Bot: Return instance name from .env
+
+    Bot-&gt;&gt;Config: Load EVOLUTION_API_URL
+    Config--&gt;&gt;Bot: Return API URL from .env
+
+    Note over Bot,WhatsApp: Message Sending Flow
+    Bot-&gt;&gt;Bot: Generate AI response
+    Bot-&gt;&gt;Bot: Build HTTP request
+
+    Bot-&gt;&gt;EvoAPI: POST /message/sendText/{instance}
+    Note over Bot,EvoAPI: Headers: apikey={AUTHENTICATION_API_KEY}
+    Note over Bot,EvoAPI: Body: {number, text}
+
+    EvoAPI-&gt;&gt;EvoAPI: Validate API key
+    alt Invalid API Key
+        EvoAPI--&gt;&gt;Bot: 401 Unauthorized
+        Bot-&gt;&gt;Bot: Log error
+    else Valid API Key
+        EvoAPI-&gt;&gt;EvoAPI: Verify instance exists
+        alt Instance Not Found
+            EvoAPI--&gt;&gt;Bot: 404 Not Found
+            Bot-&gt;&gt;Bot: Log error
+        else Instance Found
+            EvoAPI-&gt;&gt;WhatsApp: Send message via WhatsApp API
+            WhatsApp--&gt;&gt;EvoAPI: Message sent
+            EvoAPI--&gt;&gt;Bot: 200 OK
+            Bot-&gt;&gt;Bot: Log success
+        end
+    end</code></pre> <h3 id=authentication-components>Authentication Components<a class=headerlink href=#authentication-components title="Permanent link">🔗</a></h3> <table> <thead> <tr> <th>Component</th> <th>Credential</th> <th>Storage</th> <th>Purpose</th> </tr> </thead> <tbody> <tr> <td>EvolutionAPI</td> <td><code>AUTHENTICATION_API_KEY</code></td> <td><code>.env</code> file</td> <td>Authenticate bot to send messages</td> </tr> <tr> <td>OpenAI</td> <td><code>OPENAI_API_KEY</code></td> <td><code>.env</code> file</td> <td>Access GPT models</td> </tr> <tr> <td>Groq</td> <td><code>GROQ_API_KEY</code></td> <td><code>.env</code> file</td> <td>Access Groq LLM models</td> </tr> <tr> <td>Redis</td> <td><code>CACHE_REDIS_URI</code></td> <td><code>.env</code> file</td> <td>Connect to Redis instance</td> </tr> <tr> <td>PostgreSQL</td> <td><code>DATABASE_CONNECTION_URI</code></td> <td><code>.env</code> file</td> <td>EvolutionAPI database access</td> </tr> </tbody> </table> <h3 id=security-notes>Security Notes<a class=headerlink href=#security-notes title="Permanent link">🔗</a></h3> <ul> <li>✅ All credentials stored in environment variables (<code>.env</code>)</li> <li>✅ <code>.env</code> is excluded from version control (<code>.gitignore</code>)</li> <li>✅ API keys transmitted via HTTP headers (internal Docker network only)</li> <li>⚠️ No encryption in transit within Docker network (internal only)</li> <li>⚠️ Webhook endpoint has no authentication (relies on network isolation)</li> </ul> <hr> <h2 id=crud-flow-diagrams>CRUD Flow Diagrams<a class=headerlink href=#crud-flow-diagrams title="Permanent link">🔗</a></h2> <h3 id=complete-crud-operations>Complete CRUD Operations<a class=headerlink href=#complete-crud-operations title="Permanent link">🔗</a></h3> <p>This section shows all Create, Read, Update, Delete operations across the system.</p> <h4 id=1-message-processing-crud-flow>1. Message Processing CRUD Flow<a class=headerlink href=#1-message-processing-crud-flow title="Permanent link">🔗</a></h4> <pre class=mermaid><code>flowchart TD
+    subgraph Create
+        A1[User sends WhatsApp message] --&gt; A2[EvolutionAPI receives event]
+        A2 --&gt; A3[POST /webhook to Bot]
+        A3 --&gt; A4[Extract chat_id and message]
+        A4 --&gt; A5[RPUSH to Redis buffer]
+    end
+
+    subgraph Read
+        A5 --&gt; B1[Wait DEBOUNCE_SECONDS]
+        B1 --&gt; B2[LRANGE all buffered messages]
+        B2 --&gt; B3[Get chat history from Redis]
+        B3 --&gt; B4[Retrieve documents from ChromaDB]
+    end
+
+    subgraph Update
+        B4 --&gt; C1[Invoke LLM with context]
+        C1 --&gt; C2[Generate AI response]
+        C2 --&gt; C3[Send message via EvolutionAPI]
+        C3 --&gt; C4[Update chat history in Redis]
+    end
+
+    subgraph Delete
+        C4 --&gt; D1[Delete Redis buffer key]
+        D1 --&gt; D2[Buffer expires after TTL]
+    end</code></pre> <p><strong>CRUD Operations:</strong></p> <table> <thead> <tr> <th>Operation</th> <th>Data</th> <th>Storage</th> <th>Method</th> </tr> </thead> <tbody> <tr> <td><strong>Create</strong></td> <td>Message</td> <td>Redis</td> <td><code>RPUSH buffer_key message</code></td> </tr> <tr> <td><strong>Read</strong></td> <td>Buffered messages</td> <td>Redis</td> <td><code>LRANGE buffer_key 0 -1</code></td> </tr> <tr> <td><strong>Read</strong></td> <td>Chat history</td> <td>Redis</td> <td><code>RedisChatMessageHistory.get()</code></td> </tr> <tr> <td><strong>Update</strong></td> <td>Chat history</td> <td>Redis</td> <td><code>RedisChatMessageHistory.add_message()</code></td> </tr> <tr> <td><strong>Delete</strong></td> <td>Buffer</td> <td>Redis</td> <td><code>DEL buffer_key</code></td> </tr> </tbody> </table> <hr> <h4 id=2-rag-document-processing-crud-flow>2. RAG Document Processing CRUD Flow<a class=headerlink href=#2-rag-document-processing-crud-flow title="Permanent link">🔗</a></h4> <pre class=mermaid><code>flowchart TD
+    subgraph Create
+        A1[Place PDF/TXT in rag_files/] --&gt; A2[Container startup]
+        A2 --&gt; A3[List files in rag_files/]
+        A3 --&gt; A4[Load documents with PyPDFLoader/TextLoader]
+        A4 --&gt; A5[Extract metadata from filename]
+        A5 --&gt; A6[Split into chunks 1000 chars]
+        A6 --&gt; A7[Generate embeddings]
+        A7 --&gt; A8[Store in ChromaDB]
+    end
+
+    subgraph Read
+        A8 --&gt; B1[User asks question]
+        B1 --&gt; B2[Convert question to embedding]
+        B2 --&gt; B3[Search ChromaDB top_k=5]
+        B3 --&gt; B4[Return relevant chunks]
+    end
+
+    subgraph Update
+        B4 --&gt; C1[Add new documents to rag_files/]
+        C1 --&gt; C2[Rebuild containers]
+        C2 --&gt; C3[Re-index all documents]
+        C3 --&gt; C4[Update ChromaDB]
+    end
+
+    subgraph Delete
+        C4 --&gt; D1[Documents moved to processed/]
+        D1 --&gt; D2[Delete vectorstore/ to rebuild]
+        D2 --&gt; D3[Remove documents from rag_files/]
+    end</code></pre> <p><strong>CRUD Operations:</strong></p> <table> <thead> <tr> <th>Operation</th> <th>Data</th> <th>Storage</th> <th>Method</th> </tr> </thead> <tbody> <tr> <td><strong>Create</strong></td> <td>Documents</td> <td><code>rag_files/</code></td> <td>Place files in directory</td> </tr> <tr> <td><strong>Create</strong></td> <td>Embeddings</td> <td>ChromaDB</td> <td><code>Chroma.from_documents()</code></td> </tr> <tr> <td><strong>Read</strong></td> <td>Documents</td> <td><code>rag_files/</code></td> <td><code>PyPDFLoader.load()</code></td> </tr> <tr> <td><strong>Read</strong></td> <td>Embeddings</td> <td>ChromaDB</td> <td><code>Chroma.as_retriever().invoke()</code></td> </tr> <tr> <td><strong>Update</strong></td> <td>Documents</td> <td><code>rag_files/</code></td> <td>Add new files and rebuild</td> </tr> <tr> <td><strong>Delete</strong></td> <td>Documents</td> <td><code>rag_files/processed/</code></td> <td>Move after processing</td> </tr> </tbody> </table> <hr> <h4 id=3-conversation-memory-crud-flow>3. Conversation Memory CRUD Flow<a class=headerlink href=#3-conversation-memory-crud-flow title="Permanent link">🔗</a></h4> <pre class=mermaid><code>flowchart TD
+    subgraph Create
+        A1[New chat session] --&gt; A2[Generate session_id from chat_id]
+        A2 --&gt; A3[Create RedisChatMessageHistory]
+        A3 --&gt; A4[Store in Redis with session_id key]
+    end
+
+    subgraph Read
+        A4 --&gt; B1[User sends follow-up message]
+        B1 --&gt; B2[Get session history by session_id]
+        B2 --&gt; B3[Load chat history from Redis]
+        B3 --&gt; B4[Pass history to LLM for context]
+    end
+
+    subgraph Update
+        B4 --&gt; C1[LLM generates response]
+        C1 --&gt; C2[Add user message to history]
+        C2 --&gt; C3[Add assistant message to history]
+        C3 --&gt; C4[Update Redis with new messages]
+    end
+
+    subgraph Delete
+        C4 --&gt; D1[Session has no explicit TTL]
+        D1 --&gt; D2[Manual cleanup required]
+        D2 --&gt; D3[DEL session_id key in Redis]
+    end</code></pre> <p><strong>CRUD Operations:</strong></p> <table> <thead> <tr> <th>Operation</th> <th>Data</th> <th>Storage</th> <th>Method</th> </tr> </thead> <tbody> <tr> <td><strong>Create</strong></td> <td>Session</td> <td>Redis</td> <td><code>RedisChatMessageHistory(session_id, url)</code></td> </tr> <tr> <td><strong>Read</strong></td> <td>History</td> <td>Redis</td> <td><code>RedisChatMessageHistory.messages</code></td> </tr> <tr> <td><strong>Update</strong></td> <td>History</td> <td>Redis</td> <td><code>RedisChatMessageHistory.add_message()</code></td> </tr> <tr> <td><strong>Delete</strong></td> <td>Session</td> <td>Redis</td> <td>Manual <code>DEL</code> (no auto-expiration)</td> </tr> </tbody> </table> <hr> <h4 id=4-evolutionapi-instance-crud-flow>4. EvolutionAPI Instance CRUD Flow<a class=headerlink href=#4-evolutionapi-instance-crud-flow title="Permanent link">🔗</a></h4> <pre class=mermaid><code>flowchart TD
+    subgraph Create
+        A1[Access EvolutionAPI Manager] --&gt; A2[Create new instance]
+        A2 --&gt; A3[Set instance name]
+        A3 --&gt; A4[Store in PostgreSQL]
+        A4 --&gt; A5[Generate QR code]
+    end
+
+    subgraph Read
+        A5 --&gt; B1[User scans QR code]
+        B1 --&gt; B2[WhatsApp connects]
+        B2 --&gt; B3[Instance status: connected]
+        B3 --&gt; B4[Read instance from PostgreSQL]
+    end
+
+    subgraph Update
+        B4 --&gt; C1[Configure webhook URL]
+        C1 --&gt; C2[Enable MESSAGES_UPSERT event]
+        C2 --&gt; C3[Update instance settings]
+        C3 --&gt; C4[Save to PostgreSQL]
+    end
+
+    subgraph Delete
+        C4 --&gt; D1[Delete instance from Manager]
+        D1 --&gt; D2[Remove from PostgreSQL]
+        D2 --&gt; D3[Disconnect from WhatsApp]
+    end</code></pre> <p><strong>CRUD Operations:</strong></p> <table> <thead> <tr> <th>Operation</th> <th>Data</th> <th>Storage</th> <th>Method</th> </tr> </thead> <tbody> <tr> <td><strong>Create</strong></td> <td>Instance</td> <td>PostgreSQL</td> <td>EvolutionAPI Manager UI</td> </tr> <tr> <td><strong>Read</strong></td> <td>Instance</td> <td>PostgreSQL</td> <td><code>GET /instance/instances</code></td> </tr> <tr> <td><strong>Update</strong></td> <td>Webhook</td> <td>PostgreSQL</td> <td><code>POST /webhook/set</code></td> </tr> <tr> <td><strong>Delete</strong></td> <td>Instance</td> <td>PostgreSQL</td> <td>EvolutionAPI Manager UI</td> </tr> </tbody> </table> <hr> <h2 id=security-flow-diagram>Security Flow Diagram<a class=headerlink href=#security-flow-diagram title="Permanent link">🔗</a></h2> <h3 id=end-to-end-security-flow>End-to-End Security Flow<a class=headerlink href=#end-to-end-security-flow title="Permanent link">🔗</a></h3> <pre class=mermaid><code>flowchart TD
+    subgraph External Threats
+        T1[Unauthorized Access]
+        T2[API Key Leakage]
+        T3[Message Injection]
+        T4[Rate Abuse]
+    end
+
+    subgraph Security Controls
+        S1[Network Isolation&lt;br/&gt;Docker Network]
+        S2[Environment Variables&lt;br/&gt;.env File]
+        S3[Event Filtering&lt;br/&gt;MESSAGES_UPSERT only]
+        S4[Group Chat Filtering&lt;br/&gt;Exclude @g.us]
+        S5[Input Validation&lt;br/&gt;Extract &amp; Validate]
+        S6[Error Handling&lt;br/&gt;Safe Fallbacks]
+        S7[Git Ignore&lt;br/&gt;Exclude Secrets]
+    end
+
+    subgraph Protected Assets
+        P1[LLM API Keys&lt;br/&gt;OpenAI/Groq]
+        P2[EvolutionAPI Key&lt;br/&gt;Authentication]
+        P3[User Messages&lt;br/&gt;Conversation Data]
+        P4[RAG Documents&lt;br/&gt;Knowledge Base]
+        P5[Vector Store&lt;br/&gt;Embeddings]
+    end
+
+    T1 --&gt; S1
+    T2 --&gt; S2
+    T3 --&gt; S3
+    T4 -.-&gt;|Not Implemented| S4
+
+    S1 --&gt; P1
+    S2 --&gt; P2
+    S3 --&gt; P3
+    S4 --&gt; P3
+    S5 --&gt; P3
+    S6 --&gt; P4
+    S7 --&gt; P5
+
+    S5 --&gt; P4
+    S6 --&gt; P5</code></pre> <h3 id=security-layers>Security Layers<a class=headerlink href=#security-layers title="Permanent link">🔗</a></h3> <table> <thead> <tr> <th>Layer</th> <th>Control</th> <th>Implementation</th> <th>Status</th> </tr> </thead> <tbody> <tr> <td><strong>Network</strong></td> <td>Docker network isolation</td> <td>Internal communication only</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Authentication</strong></td> <td>API keys in headers</td> <td><code>apikey</code> header for EvolutionAPI</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Authorization</strong></td> <td>Instance name matching</td> <td><code>EVOLUTION_INSTANCE_NAME</code> validation</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Input Validation</strong></td> <td>Event filtering</td> <td>Only <code>MESSAGES_UPSERT</code> processed</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Data Protection</strong></td> <td><code>.gitignore</code> rules</td> <td>Secrets excluded from git</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Error Handling</strong></td> <td>Safe fallbacks</td> <td>Default response on errors</td> <td>✅ Implemented</td> </tr> <tr> <td><strong>Rate Limiting</strong></td> <td>Request throttling</td> <td>Not implemented</td> <td>❌ Missing</td> </tr> <tr> <td><strong>Encryption</strong></td> <td>TLS/HTTPS</td> <td>Not implemented (internal only)</td> <td>❌ Missing</td> </tr> <tr> <td><strong>Audit Logging</strong></td> <td>Request logging</td> <td>Basic print/logging</td> <td>⚠️ Partial</td> </tr> </tbody> </table> <hr> <h3 id=data-flow-security>Data Flow Security<a class=headerlink href=#data-flow-security title="Permanent link">🔗</a></h3> <pre class=mermaid><code>sequenceDiagram
+    participant User as WhatsApp User
+    participant WhatsApp as WhatsApp
+    participant EvoAPI as EvolutionAPI
+    participant Bot as Bot (FastAPI)
+    participant Redis as Redis
+    participant LLM as OpenAI/Groq
+
+    User-&gt;&gt;WhatsApp: Send message
+    Note over WhatsApp: Encrypted in transit
+    WhatsApp-&gt;&gt;EvoAPI: Webhook event
+    Note over EvoAPI: Validate instance
+
+    EvoAPI-&gt;&gt;Bot: POST /webhook
+    Note over Bot: No auth check (internal network)
+
+    Bot-&gt;&gt;Bot: Extract message
+    Bot-&gt;&gt;Bot: Filter event type
+    Bot-&gt;&gt;Bot: Filter group chats
+
+    Bot-&gt;&gt;Redis: Buffer message
+    Note over Redis: Internal Docker network
+
+    Bot-&gt;&gt;Redis: Get buffered messages
+    Bot-&gt;&gt;Redis: Get chat history
+
+    Bot-&gt;&gt;LLM: Send prompt + context
+    Note over LLM: HTTPS to external API
+    Note over LLM: API key in header
+
+    LLM--&gt;&gt;Bot: AI response
+    Note over LLM: Encrypted in transit
+
+    Bot-&gt;&gt;EvoAPI: Send reply
+    Note over EvoAPI: API key authentication
+
+    EvoAPI-&gt;&gt;WhatsApp: Deliver message
+    WhatsApp-&gt;&gt;User: Receive response</code></pre> <p><strong>Security Checkpoints:</strong></p> <table> <thead> <tr> <th>Step</th> <th>Data</th> <th>Protection</th> <th>Risk</th> </tr> </thead> <tbody> <tr> <td>User → WhatsApp</td> <td>Message content</td> <td>WhatsApp E2E encryption</td> <td>Low</td> </tr> <tr> <td>WhatsApp → EvolutionAPI</td> <td>Webhook payload</td> <td>HTTPS</td> <td>Low</td> </tr> <tr> <td>EvolutionAPI → Bot</td> <td>Webhook payload</td> <td>Internal network only</td> <td>Medium</td> </tr> <tr> <td>Bot → Redis</td> <td>Message buffer</td> <td>Internal network only</td> <td>Low</td> </tr> <tr> <td>Bot → LLM</td> <td>Prompt + context</td> <td>HTTPS + API key</td> <td>Low</td> </tr> <tr> <td>LLM → Bot</td> <td>AI response</td> <td>HTTPS</td> <td>Low</td> </tr> <tr> <td>Bot → EvolutionAPI</td> <td>Reply message</td> <td>Internal network + API key</td> <td>Low</td> </tr> </tbody> </table> <hr> <h2 id=state-diagrams>State Diagrams<a class=headerlink href=#state-diagrams title="Permanent link">🔗</a></h2> <h3 id=message-buffer-state-machine>Message Buffer State Machine<a class=headerlink href=#message-buffer-state-machine title="Permanent link">🔗</a></h3> <pre class=mermaid><code>stateDiagram-v2
+    [*] --&gt; Empty: No messages
+    Empty --&gt; Buffered: Message received
+    Buffered --&gt; Buffered: More messages added
+    Buffered --&gt; Processing: Debounce timeout
+    Processing --&gt; Sending: Generate AI response
+    Sending --&gt; Deleting: Send to WhatsApp
+    Deleting --&gt; Empty: Buffer cleared
+    Buffered --&gt; Cancelled: New message resets debounce
+    Cancelled --&gt; Buffered: Restart debounce timer
+    Processing --&gt; Cancelled: Task cancelled</code></pre> <h3 id=rag-document-lifecycle>RAG Document Lifecycle<a class=headerlink href=#rag-document-lifecycle title="Permanent link">🔗</a></h3> <pre class=mermaid><code>stateDiagram-v2
+    [*] --&gt; Added: File in rag_files/
+    Added --&gt; Loading: Container startup
+    Loading --&gt; Embedded: Chunks + embeddings created
+    Embedded --&gt; Stored: Saved in ChromaDB
+    Stored --&gt; Archived: Moved to processed/
+    Archived --&gt; [*]: Document indexed
+    Stored --&gt; Rebuilding: New documents added
+    Rebuilding --&gt; Stored: Re-index complete</code></pre> <h3 id=chat-session-lifecycle>Chat Session Lifecycle<a class=headerlink href=#chat-session-lifecycle title="Permanent link">🔗</a></h3> <pre class=mermaid><code>stateDiagram-v2
+    [*] --&gt; New: First message
+    New --&gt; Active: Conversation starts
+    Active --&gt; Active: Messages exchanged
+    Active --&gt; Idle: No messages (TTL)
+    Idle --&gt; Active: New message
+    Idle --&gt; Expired: Buffer expires
+    Expired --&gt; [*]: Session ends
+    Active --&gt; [*]: Manual cleanup</code></pre> <hr> <h2 id=deployment-architecture>Deployment Architecture<a class=headerlink href=#deployment-architecture title="Permanent link">🔗</a></h2> <h3 id=docker-compose-network-topology>Docker Compose Network Topology<a class=headerlink href=#docker-compose-network-topology title="Permanent link">🔗</a></h3> <pre class=mermaid><code>graph TB
+    subgraph Docker Network: default
+        subgraph Service: bot
+            BotApp[FastAPI App&lt;br/&gt;Port 8000]
+        end
+
+        subgraph Service: evolution-api
+            EvoManager[EvolutionAPI Manager&lt;br/&gt;Port 8080]
+        end
+
+        subgraph Service: postgres
+            Postgres[(PostgreSQL&lt;br/&gt;Port 5432)]
+        end
+
+        subgraph Service: redis
+            Redis[(Redis&lt;br/&gt;Port 6379)]
+        end
+    end
+
+    subgraph External
+        User[WhatsApp User]
+        OpenAI[OpenAI API]
+        Groq[Groq API]
+    end
+
+    User --&gt;|WhatsApp| EvoManager
+    EvoManager --&gt;|Internal| BotApp
+    BotApp --&gt;|HTTPS| OpenAI
+    BotApp --&gt;|HTTPS| Groq
+
+    EvoManager --&gt; Postgres
+    EvoManager --&gt; Redis
+    BotApp --&gt; Redis</code></pre> <h3 id=volume-mounts>Volume Mounts<a class=headerlink href=#volume-mounts title="Permanent link">🔗</a></h3> <pre class=mermaid><code>graph LR
+    subgraph Host Machine
+        H1[./vectorstore_data]
+        H2[./rag_files]
+        H3[evolution_instances]
+        H4[postgres_data]
+        H5[redis]
+    end
+
+    subgraph Docker Volumes
+        V1[vectorstore_data]
+        V2[rag_files]
+        V3[evolution_instances]
+        V4[postgres_data]
+        V5[redis]
+    end
+
+    H1 &lt;--&gt; V1
+    H2 &lt;--&gt; V2
+    H3 &lt;--&gt; V3
+    H4 &lt;--&gt; V4
+    H5 &lt;--&gt; V5
+
+    V1 --&gt;|/app/vectorstore| Bot
+    V2 --&gt;|/app/rag_files| Bot
+    V3 --&gt;|/evolution/instances| EvolutionAPI
+    V4 --&gt;|/var/lib/postgresql/data| PostgreSQL
+    V5 --&gt;|/data| Redis</code></pre> <hr> <h2 id=next-steps>Next Steps<a class=headerlink href=#next-steps title="Permanent link">🔗</a></h2> <p>→ <a href=../authentication-security/ >Authentication &amp; Security</a> - Detailed security guide → <a href=../development/ >Development Guide</a> - Extending the system → <a href=../deployment/ >Deployment Guide</a> - Production deployment</p> </article> </div> <script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script> </div> <button type=button class="md-top md-icon" data-md-component=top hidden> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg> Back to top </button> </main> <footer class=md-footer> <nav class="md-footer__inner md-grid" aria-label=Footer> <a href=../api-endpoints/ class="md-footer__link md-footer__link--prev" aria-label="Previous: API Endpoints"> <div class="md-footer__button md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg> </div> <div class=md-footer__title> <span class=md-footer__direction> Previous </span> <div class=md-ellipsis> API Endpoints </div> </div> </a> <a href=../authentication-security/ class="md-footer__link md-footer__link--next" aria-label="Next: Authentication & Security"> <div class=md-footer__title> <span class=md-footer__direction> Next </span> <div class=md-ellipsis> Authentication & Security </div> </div> <div class="md-footer__button md-icon"> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg> </div> </a> </nav> <div class="md-footer-meta md-typeset"> <div class="md-footer-meta__inner md-grid"> <div class=md-copyright> <div class=md-copyright__highlight> &copy; 2024-2026 Gabriel D Lobo. All rights reserved.<br> Made with <a href=https://squidfunk.github.io/mkdocs-material/ target=_blank>Material for MkDocs</a> </div> Made with <a href=https://squidfunk.github.io/mkdocs-material/ target=_blank rel=noopener> Material for MkDocs </a> </div> <div class=md-social> <a href=https://github.com/GabrielDLobo target=_blank rel=noopener title=github.com class=md-social__link> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 496 512"><!-- Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8M97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg> </a> <a href=https://linkedin.com/in/gabrielddlobo target=_blank rel=noopener title=linkedin.com class=md-social__link> <svg xmlns=http://www.w3.org/2000/svg viewbox="0 0 448 512"><!-- Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3M135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5m282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9z"/></svg> </a> </div> </div> </div> </footer> </div> <div class=md-dialog data-md-component=dialog> <div class="md-dialog__inner md-typeset"></div> </div> <script id=__config type=application/json>{"base": "..", "features": ["navigation.instant", "navigation.instant.loading", "navigation.tracking", "navigation.tabs", "navigation.tabs.sticky", "navigation.top", "navigation.footer", "toc.integrate", "search.suggest", "search.highlight", "content.code.copy", "content.code.select", "content.code.annotate", "content.tooltips"], "search": "../assets/javascripts/workers/search.07f07601.min.js", "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}}</script> <script src=../assets/javascripts/bundle.56dfad97.min.js></script> </body> </html>

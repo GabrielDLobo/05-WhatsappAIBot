@@ -1,0 +1,127 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "whatsapp-ai-bot"
+version = "1.0.0"
+description = "A production-ready WhatsApp AI chatbot with EvolutionAPI, FastAPI, and LangChain"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Gabriel D Lobo", email = "gabrielddlobo@gmail.com"}
+]
+keywords = [
+    "whatsapp",
+    "chatbot",
+    "ai",
+    "langchain",
+    "fastapi",
+    "evolution-api",
+    "rag",
+    "openai",
+    "groq"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Web Environment",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Communications :: Chat",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn[standard]>=0.24.0",
+    "pydantic>=2.0.0",
+    "langchain>=0.1.0",
+    "langchain-openai>=0.1.0",
+    "langchain-groq>=0.1.0",
+    "langchain-community>=0.1.0",
+    "chroma-db>=0.4.0",
+    "chromadb>=0.4.0",
+    "sentence-transformers>=2.2.0",
+    "requests>=2.31.0",
+    "python-dotenv>=1.0.0",
+    "pydantic-settings>=2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.5.0",
+    "types-requests>=2.31.0",
+]
+docs = [
+    "mkdocs>=1.5.0",
+    "mkdocs-material>=9.4.0",
+    "mkdocs-material-extensions>=1.3.0",
+    "pymdown-extensions>=10.3",
+    "mkdocs-minify-plugin>=0.6.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/GabrielDLobo/05-WhatsappAIBot"
+Documentation = "https://gabrieldlobo.github.io/05-WhatsappAIBot/"
+Repository = "https://github.com/GabrielDLobo/05-WhatsappAIBot.git"
+Issues = "https://github.com/GabrielDLobo/05-WhatsappAIBot/issues"
+
+[tool.setuptools]
+packages = ["whatsapp_ai_bot"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+select = [
+    "E", "W", "F", "I", "N", "UP", "ANN", "ASYNC", "S", "BLE", "B", "A", "C4", "DTZ", "EM", "ISC", "ICN", "LOG", "PIE", "T20", "PT", "SIM", "ARG", "PERF", "FURB"
+]
+ignore = [
+    "ANN101", "ANN102", "ANN401", "S101", "S104", "E501", "UP015"
+]
+
+[tool.ruff.per-file-ignores]
+"__init__.py" = ["F401"]
+"tests/*" = ["S101", "S102"]
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.pytest.ini_options]
+minversion = "7.4"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--cov=whatsapp_ai_bot --cov-report=html --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["whatsapp_ai_bot"]
+omit = ["*/tests/*"]
+
+[tool.taskipy.tasks]
+lint = "ruff check . && mypy whatsapp_ai_bot"
+format = "black . && ruff check . --fix"
+test = "pytest"
+test-cov = "pytest --cov=whatsapp_ai_bot --cov-report=term-missing --cov-report=html"
+docs = "mkdocs serve -a 127.0.0.1:8001"
+docs-build = "mkdocs build"
+run = "fastapi dev app.py"

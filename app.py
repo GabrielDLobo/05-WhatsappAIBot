@@ -13,24 +13,47 @@ app = FastAPI(
 )
 
 
+def _extract_message(data: Dict[str, Any]) -> Dict[str, str]:
+    """Extract chat id and message text from different Evolution payload shapes."""
+    payload = data.get('data') or {}
+    key = payload.get('key') or {}
+    message_obj = payload.get('message') or {}
+
+    chat_id = key.get('remoteJid')
+    message_text = (
+        message_obj.get('conversation')
+        or (message_obj.get('extendedTextMessage') or {}).get('text')
+        or (message_obj.get('imageMessage') or {}).get('caption')
+        or ''
+    )
+
+    return {
+        'chat_id': chat_id,
+        'message': message_text.strip(),
+    }
+
+
 @app.post('/webhook')
 async def webhook(request: Request) -> Dict[str, str]:
     """Webhook endpoint for receiving WhatsApp messages from Evolution API."""
     try:
         data = await request.json()
+        event = data.get('event')
 
-        chat_id = data.get('data').get('key').get('remoteJid')
-        message = data.get('data').get('message').get('conversation')
+        if event and event != 'MESSAGES_UPSERT':
+            return {'status': 'ignored', 'reason': f'event_not_supported:{event}'}
+
+        extracted = _extract_message(data)
+        chat_id = extracted['chat_id']
+        message = extracted['message']
         print(f"Mensagem recebida de {chat_id}: {message}")
 
         # Process only individual chats (exclude groups with '@g.us')
-        if chat_id and message and not '@g.us' in chat_id:
+        if chat_id and message and '@g.us' not in chat_id:
             await buffer_message(chat_id=chat_id, message=message)
 
-        print(f"Mensagem recebida de {chat_id}: {message}")
         return {'status': 'ok', 'chat_id': chat_id, 'message_received': bool(message)}
-    
+
     except Exception as e:
-        """Error log"""
         print(f"Error in webhook: {e}")
         return {'status': 'error', 'detail': str(e)}
